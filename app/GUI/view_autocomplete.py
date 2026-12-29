@@ -77,9 +77,13 @@ class Combobox_Autocomplete(Entry, object):
         self.bind('<Control-p>', self._previous)
         self.bind("<Return>", self._update_entry_from_listbox)
         self.bind("<Escape>", lambda event: self.unpost_listbox())
+
+
     def _on_tab(self, event):
         self.post_listbox()
         return "break"
+
+
     def _on_change_entry_var(self, name, index, mode):
         entry_data = self._entry_var.get()
         if entry_data == '':
@@ -99,6 +103,8 @@ class Combobox_Autocomplete(Entry, object):
             else:
                 self.unpost_listbox()
                 self.focus()
+
+
     def _build_listbox(self, values):
         listbox_frame = Frame()
         self._listbox = Listbox(listbox_frame, background="white",

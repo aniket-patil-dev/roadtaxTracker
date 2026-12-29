@@ -2,21 +2,16 @@
 import tkinter as tk
 from tkinter import ttk
 from tkinter import messagebox
-
+import platform
 from app.GUI.Colors import Colors
 from app.GUI.view_autocomplete import Combobox_Autocomplete
 from app.GUI.view_multi_listbox import Multicolumn_Listbox
-from controller import (add_new, delete_item, show_within, sort_show_vehicle,
-                        update_checks)
+from app.controller import (add_new, update_checks, delete_item, show_within, sort_show_vehicle)
 import ctypes
 
 bg_colour = Colors.get_background_color()
 btn_colour = Colors.get_button_color()
 bg_alt = Colors.get_alternative_backgroud_color()
-
-
-def run():
-    pass
 
 root = tk.Tk()
 root.title("RoadTax Renewal Tracker")
@@ -25,7 +20,8 @@ root.configure(background=bg_colour)
 root.resizable(False, False)
 
 # Makes the application have a cleaner look, less blurriness with scaling.
-ctypes.windll.shcore.SetProcessDpiAwareness(1)
+if platform.system() == "Windows":
+    ctypes.windll.shcore.SetProcessDpiAwareness(1)
 
 vehicle = ""
 expiry = ""
@@ -35,7 +31,7 @@ renewed = tk.BooleanVar()
 
 
 def on_select(data):
-    # to impliment multiple selection
+    # to implement multiple selection
     global vehicle
     global expiry
     global new_vehicle_license
@@ -67,54 +63,54 @@ editframe.grid(row=2, column=0, padx=40,  pady=25)
 
 roadtax_tab = ttk.Notebook(root)
 
-bodyframe = tk.Frame(roadtax_tab)
-bodyframe.configure(background=bg_colour)
-bodyframe.grid()
+body_frame = tk.Frame(roadtax_tab)
+body_frame.configure(background=bg_colour)
+body_frame.grid()
 
-roadtax_tab.add(bodyframe, text="Roadtax")
+roadtax_tab.add(body_frame, text="Roadtax")
 roadtax_tab.enable_traversal()
 roadtax_tab.grid(row=1, column=0, sticky=tk.S)
 
 title = tk.Label(titleframe, font=("Courier", 28),
               text="Road-Tax Renewal Tracker", bg=bg_colour)
 
-label = tk.Label(bodyframe, text="day(s)", bg=bg_colour)
+label = tk.Label(body_frame, text="day(s)", bg=bg_colour)
 
 column_header = ["Vehicle Number", "Expiry Date",
                  "Informed", "Inspected", "Renewed"]
 
-mc = Multicolumn_Listbox(bodyframe,
+mc = Multicolumn_Listbox(body_frame,
                          column_header,
                          command=on_select,
                          stripped_rows=("white", bg_colour),
                          select_mode="extended",  # browse
                          cell_anchor="center", height=20)
 
-scrollbar = tk.Scrollbar(bodyframe)
+scrollbar = tk.Scrollbar(body_frame)
 scrollbar.config(command=mc.interior.yview, activebackground=btn_colour)
 scrollbar.grid(row=1, column=7, sticky=tk.N+tk.S)
 
 mc.interior.config(yscrollcommand=scrollbar.set)
 mc.interior.grid(row=1, column=0, columnspan=6, sticky=tk.N+tk.S+tk.E+tk.W)
 
-entry = tk.Entry(bodyframe)
+entry = tk.Entry(body_frame)
 entry.insert(0, "30")
 entry.focus_set()
 
-mc.table_data = show_within(entry.get())
+mc.table_data = show_within(entry.get(), "")
 
-chkbox1 = tk.Checkbutton(bodyframe,
-                      text="Informed",
-                      variable=informed,
-                      bg=bg_colour)
-chkbox2 = tk.Checkbutton(bodyframe,
-                      text="Inspected",
-                      variable=inspected,
-                      bg=bg_colour)
-chkbox3 = tk.Checkbutton(bodyframe,
-                      text="Renewed",
-                      variable=renewed,
-                      bg=bg_colour)
+chkbox1 = tk.Checkbutton(body_frame,
+                         text="Informed",
+                         variable=informed,
+                         bg=bg_colour)
+chkbox2 = tk.Checkbutton(body_frame,
+                         text="Inspected",
+                         variable=inspected,
+                         bg=bg_colour)
+chkbox3 = tk.Checkbutton(body_frame,
+                         text="Renewed",
+                         variable=renewed,
+                         bg=bg_colour)
 
 
 def callback():
@@ -130,7 +126,7 @@ def callback():
 
         if update is not None:
             messagebox.showinfo(
-                "Update", "Some informations have been updated : {}".format(updated_vehicle))
+                "Update", f"Some data has been updated : {updated_vehicle}")
             mc.table_data = show_within(entry.get())
     except ValueError:
         messagebox.showerror(
@@ -161,6 +157,8 @@ def delete_button_func():
     """
     delete item from database
     """
+
+    result = None
     delete_vehicle = []
     for val in mc.selected_rows:
         result = delete_item(val[0])
@@ -168,7 +166,7 @@ def delete_button_func():
 
     if result is not None:
         tk.messagebox.showinfo(
-            "Deleted item", "An item has been succesfully deleted : {}".format(delete_vehicle))
+            "Deleted item", "An item has been successfully deleted : {}".format(delete_vehicle))
         mc.table_data = show_within(entry.get())
 
 
@@ -198,10 +196,10 @@ add_button = tk.Button(editframe,
 add_img = tk.PhotoImage(file="../../assets/buttons/button_add-edit.gif")
 add_button.config(image=add_img)
 
-update = tk.Button(bodyframe,
-                text="Update!",
-                background=btn_colour,
-                command=callback, disabledforeground="DeepSkyBlue4", borderwidth=0, highlightbackground=bg_colour)
+update = tk.Button(body_frame,
+                   text="Update!",
+                   background=btn_colour,
+                   command=callback, disabledforeground="DeepSkyBlue4", borderwidth=0, highlightbackground=bg_colour)
 update_img = tk.PhotoImage(file="../../assets/buttons/button_update.gif")
 update.config(image=update_img)
 
@@ -243,9 +241,14 @@ y = (hs/2) - (h/2)
 # set the dimensions of the screen
 # and where it is placed
 root.geometry('%dx%d+%d+%d' % (w, h, x, y))
+
 def get_root():
     return root
 
-#if __name__=="__main__":
-#    debug_root = root
+def run():
+    debug_root = get_root()
+    debug_root.mainloop()
+
+# if __name__=="__main__":
+#    debug_root = get_root()
 #    root.mainloop()

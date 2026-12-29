@@ -1,24 +1,26 @@
 import unittest
-
-from app.vehicle_generator.vehicle_generator import VehiculeGenerator
+from app.vehicle_generator.vehicle_generator import VehicleGenerator
 
 
 class TestVehicleNumber(unittest.TestCase):
     #Test vehicle Number generation
+    #
+    # def setUp(self) -> None:
+    #     db.connect()
 
     def test_gen_numbers(self):
-        gen_nums, csnums = VehiculeGenerator.gen_numbers()
+        gen_nums, csnums = VehicleGenerator.gen_numbers()
         self.assertEqual(8,len(gen_nums)+len(csnums))
 
     def test_goods_plate(self):
-        self.assertEqual(VehiculeGenerator.goods_plate()[0], "G")
+        self.assertEqual(VehicleGenerator.goods_plate()[0], "G")
 
     def test_car_plate(self):
-        self.assertEqual(VehiculeGenerator.car_plate()[0], "S")
+        self.assertEqual(VehicleGenerator.car_plate()[0], "S")
 
-    def test_generate(self):
-        test1 = VehiculeGenerator.generate(100, "cars")
-        test2 = VehiculeGenerator.generate(100, "goods")
+    def test_final_plate_generator(self):
+        test1 = VehicleGenerator.final_plate_generator(100, "cars")
+        test2 = VehicleGenerator.final_plate_generator(100, "goods")
         self.assertEqual(len(test1), 100)
         self.assertEqual(len(test2), 100)
         for i in test1:
@@ -27,12 +29,12 @@ class TestVehicleNumber(unittest.TestCase):
             self.assertEqual(i[0], "G")
 
     def test_exception(self):
-        test1 = VehiculeGenerator.generate(200, "cars")
+        test1 = VehicleGenerator.final_plate_generator(200, "cars")
         for item in test1:
             self.assertNotEqual(item[0:4], "SKY")
 
     def test_checksum(self):
-        test1 = VehiculeGenerator.generate(100)
+        test1 = VehicleGenerator.final_plate_generator(100)
         for item in test1:
             if len(item) == 8:
                 compute = (
@@ -56,3 +58,6 @@ class TestVehicleNumber(unittest.TestCase):
                 checksum = compute % 19
                 letters = "AZYXUTSRPMLKJHGEDCB"
                 self.assertEqual(item[6], letters[checksum])
+
+if __name__=='__main__':
+    unittest.main()

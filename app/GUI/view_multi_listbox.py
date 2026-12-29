@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-from tkinter import Frame
-from tkinter.constants import (CENTER, W)
+from tkinter import Frame, Toplevel, Tk, Label, Scrollbar
+from tkinter.constants import (ACTIVE, BOTH, CENTER, DISABLED, LEFT, NORMAL,
+                               RIGHT, TOP, W)
 from tkinter.font import Font, nametofont
 from tkinter.ttk import Style, Treeview
 
@@ -159,7 +160,7 @@ class Multicolumn_Listbox(Frame):
             style_map["background"] = [('selected', selection_background)]
 
         if selection_foreground is not None:
-            style_map["foeground"] = [('selected', selection_foreground)]
+            style_map["foreground"] = [('selected', selection_foreground)]
 
         if style_map:
             s.map(style_name, **style_map)
@@ -197,11 +198,11 @@ class Multicolumn_Listbox(Frame):
 
         self._cell_font = cell_font
 
-        self._rowheight = cell_font.metrics("linespace") + cell_pady
-        style_config["rowheight"] = self._rowheight
+        self._row_height = cell_font.metrics("linespace") + cell_pady
+        style_config["row_height"] = self._row_height
 
         if field_background is not None:
-            style_config["fieldbackground"] = field_background
+            style_config["field_background"] = field_background
 
         s.configure(style_name, **style_config)
 
@@ -218,10 +219,10 @@ class Multicolumn_Listbox(Frame):
 
         treeview_kwargs = {"style": style_name}
 
-        if height is not None:
+        if height:
             treeview_kwargs["height"] = height
 
-        if padding is not None:
+        if padding:
             treeview_kwargs["padding"] = padding
 
         if headers:
@@ -229,7 +230,7 @@ class Multicolumn_Listbox(Frame):
         else:
             treeview_kwargs["show"] = ""
 
-        if select_mode is not None:
+        if select_mode:
             treeview_kwargs["selectmode"] = select_mode
 
         self.interior = Treeview(master, columns=columns, **treeview_kwargs)
@@ -259,16 +260,16 @@ class Multicolumn_Listbox(Frame):
 
     @property
     def row_height(self):
-        return self._rowheight
+        return self._row_height
 
     @property
     def font(self):
         return self._cell_font
 
-    def configure_column(self, index, width=None, minwidth=None, anchor=None,
+    def configure_column(self, index, width=None, mid_width=None, anchor=None,
                          stretch=None):
         kwargs = {}
-        for config_name in ("width", "anchor", "stretch", "minwidth"):
+        for config_name in ("width", "anchor", "stretch", "mid_width"):
             config_value = locals()[config_name]
             if config_value is not None:
                 kwargs[config_name] = config_value
@@ -277,20 +278,20 @@ class Multicolumn_Listbox(Frame):
 
     def row_data(self, index):
         try:
-            item_ID = self.interior.get_children()[index]
+            item_id = self.interior.get_children()[index]
         except IndexError:
             raise ValueError("Row index out of range: %d" % index)
 
-        return self.item_ID_to_row_data(item_ID)
+        return self.item_id_to_row_data(item_id)
 
     def update_row(self, index, data):
         try:
-            item_ID = self.interior.get_children()[index]
+            item_id = self.interior.get_children()[index]
         except IndexError:
             raise ValueError("Row index out of range: %d" % index)
 
         if len(data) == len(self._columns):
-            self.interior.item(item_ID, values=data)
+            self.interior.item(item_id, values=data)
         else:
             raise ValueError(
                 "The multicolumn listbox has only %d columns" % self._number_of_columns)
@@ -299,11 +300,11 @@ class Multicolumn_Listbox(Frame):
         list_of_items = self.interior.get_children()
 
         try:
-            item_ID = list_of_items[index]
+            item_id = list_of_items[index]
         except IndexError:
             raise ValueError("Row index out of range: %d" % index)
 
-        self.interior.delete(item_ID)
+        self.interior.delete(item_id)
         self._number_of_rows -= 1
 
         if self._stripped_rows:
@@ -312,15 +313,15 @@ class Multicolumn_Listbox(Frame):
                     list_of_items[i+1], background=self._stripped_rows[i % 2])
 
     def insert_row(self, data, index=None):
-        if len(data) != self._number_of_columns:
-            raise ValueError(
-                "The multicolumn listbox has only %d columns" % self._number_of_columns)
+        # if len(data) != self._number_of_columns:
+        #     raise ValueError(
+        #         f"The multicolumn listbox has only {self._number_of_columns} columns")
 
         if index is None:
             index = self._number_of_rows-1
 
-        item_ID = self.interior.insert('', index, values=data)
-        self.interior.item(item_ID, tags=item_ID)
+        item_id = self.interior.insert('', index, values=data)
+        self.interior.item(item_id, tags=item_id)
 
         self._number_of_rows += 1
 
@@ -328,7 +329,7 @@ class Multicolumn_Listbox(Frame):
             list_of_items = self.interior.get_children()
 
             self.interior.tag_configure(
-                item_ID, background=self._stripped_rows[index % 2])
+                item_id, background=self._stripped_rows[index % 2])
 
             for i in range(index+1, self._number_of_rows):
                 self.interior.tag_configure(
@@ -339,11 +340,11 @@ class Multicolumn_Listbox(Frame):
                 in self.interior.get_children('')]
 
     def update_column(self, index, data):
-        for i, item_ID in enumerate(self.interior.get_children()):
-            data_row = self.item_ID_to_row_data(item_ID)
+        for i, item_id in enumerate(self.interior.get_children()):
+            data_row = self.item_id_to_row_data(item_id)
             data_row[index] = data[i]
 
-            self.interior.item(item_ID, values=data_row)
+            self.interior.item(item_id, values=data_row)
 
         return data
 
@@ -387,31 +388,31 @@ class Multicolumn_Listbox(Frame):
         list_of_items = self.interior.get_children()
 
         try:
-            item_ID = list_of_items[index]
+            item_id = list_of_items[index]
         except IndexError:
             raise ValueError("Row index out of range: %d" % index)
 
-        self.interior.selection_toggle(item_ID)
+        self.interior.selection_toggle(item_id)
 
     def select_row(self, index):
         list_of_items = self.interior.get_children()
 
         try:
-            item_ID = list_of_items[index]
+            item_id = list_of_items[index]
         except IndexError:
             raise ValueError("Row index out of range: %d" % index)
 
-        self.interior.selection_add(item_ID)
+        self.interior.selection_add(item_id)
 
     def deselect_row(self, index):
         list_of_items = self.interior.get_children()
 
         try:
-            item_ID = list_of_items[index]
+            item_id = list_of_items[index]
         except IndexError:
             raise ValueError("Row index out of range: %d" % index)
 
-        self.interior.selection_remove(item_ID)
+        self.interior.selection_remove(item_id)
 
     def deselect_all(self):
         self.interior.selection_remove(self.interior.selection())
@@ -425,8 +426,8 @@ class Multicolumn_Listbox(Frame):
     @property
     def selected_rows(self):
         data = []
-        for item_ID in self.interior.selection():
-            data_row = self.item_ID_to_row_data(item_ID)
+        for item_id in self.interior.selection():
+            data_row = self.item_id_to_row_data(item_id)
             data.append(data_row)
 
         return data
@@ -434,16 +435,16 @@ class Multicolumn_Listbox(Frame):
     @property
     def indices_of_selected_rows(self):
         list_of_indices = []
-        for index, item_ID in enumerate(self.interior.get_children()):
-            if item_ID in self.interior.selection():
+        for index, item_id in enumerate(self.interior.get_children()):
+            if item_id in self.interior.selection():
                 list_of_indices.append(index)
 
         return list_of_indices
 
     def delete_all_selected_rows(self):
         selected_items = self.interior.selection()
-        for item_ID in selected_items:
-            self.interior.delete(item_ID)
+        for item_id in selected_items:
+            self.interior.delete(item_id)
 
         number_of_deleted_rows = len(selected_items)
         self._number_of_rows -= number_of_deleted_rows
@@ -451,20 +452,20 @@ class Multicolumn_Listbox(Frame):
         return number_of_deleted_rows
 
     def _on_select(self, event):
-        for item_ID in event.widget.selection():
-            data_row = self.item_ID_to_row_data(item_ID)
+        for item_id in event.widget.selection():
+            data_row = self.item_id_to_row_data(item_id)
             self._command(data_row)
 
-    def item_ID_to_row_data(self, item_ID):
-        item = self.interior.item(item_ID)
+    def item_id_to_row_data(self, item_id):
+        item = self.interior.item(item_id)
         return item["values"]
 
     @property
     def table_data(self):
         data = []
 
-        for item_ID in self.interior.get_children():
-            data_row = self.item_ID_to_row_data(item_ID)
+        for item_id in self.interior.get_children():
+            data_row = self.item_id_to_row_data(item_id)
             data.append(data_row)
 
         return data
@@ -485,12 +486,12 @@ class Multicolumn_Listbox(Frame):
     def update_cell(self, row, column, value):
         """Set the value of a table cell"""
 
-        item_ID = self.interior.get_children()[row]
+        item_id = self.interior.get_children()[row]
 
-        data = self.item_ID_to_row_data(item_ID)
+        data = self.item_id_to_row_data(item_id)
 
         data[column] = value
-        self.interior.item(item_ID, values=data)
+        self.interior.item(item_id, values=data)
 
     def __getitem__(self, index):
         if isinstance(index, tuple):
@@ -541,5 +542,5 @@ class Multicolumn_Listbox(Frame):
     def destroy(self):
         self.interior.destroy()
 
-    def item_ID(self, index):
+    def item_id(self, index):
         return self.interior.get_children()[index]

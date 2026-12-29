@@ -102,8 +102,8 @@ class VehicleGenerator:
             18 : 'B'
         }
 
-        if num % 19 in compute_dict:
-            return compute_dict[num % 19]
+        if num % len(compute_dict) in compute_dict:
+            return compute_dict[num % len(compute_dict)]
         else:
             raise ValueError("Error generating suffix please enter a valid number")
 
@@ -185,6 +185,7 @@ class VehicleGenerator:
     @staticmethod
     def main():
         """
+
         running as a script.
             --> no arg provided, auto generate 100 random vehicle numbers
             --> number of vehicle number provided, generate number with random

@@ -1,4 +1,4 @@
-from models.model import Crud
+from app.models.model import Crud
 
 c = Crud()
 
@@ -20,8 +20,8 @@ def sort_show_vehicle():
     return list_vehicle
 
 
-def show_within(day_arg):
-    sorted_list = c.sort_within(day_arg)
+def show_within(start_arg, end_arg=None):
+    sorted_list = c.sort_within(start_arg, end_arg)
     return sorted_list
 
 
@@ -31,5 +31,5 @@ def update_checks(vehicle, expiry, inform, inspect, renew):
 
 
 def delete_item(vehicle):
-    del_it = c.delete_item(vehicle)
+    del_it = c.delete(vehicle)
     return del_it

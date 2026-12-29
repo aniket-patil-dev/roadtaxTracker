@@ -1,21 +1,26 @@
 from datetime import timedelta
 from peewee import Model, SqliteDatabase, CharField, DateField, BooleanField, IntegrityError
 import datetime as dt
+from pathlib import Path
 
-db = SqliteDatabase('../store/roadtax_date.db')
+BASE_DIR = Path(__file__).resolve().parents[2]
+db_path = BASE_DIR / "app" / "store" / "roadtax_date.db"
+
+db = SqliteDatabase(str(db_path))
 
 
-class Vehicle(Model):
+class BaseModel(Model):
+    class Meta:
+        database = db
+
+
+class Vehicle(BaseModel):
     vehicle_id = CharField(primary_key=True)
     vehicle_no = CharField(null=False)
     expiry_date = DateField(null=False)
     is_informed = BooleanField(default=False)
     is_inspected = BooleanField(default=False)
     is_renewed = BooleanField(default=False)
-
-    class Meta:
-        database = db
-
 
 def date_parse(date_input):
 
@@ -45,6 +50,7 @@ def date_parse(date_input):
 
 
 class Crud:
+    db.connect()
 
     @classmethod
     def create_vehicle(cls, vehicle_id, vehicle_no, expiry_date) -> str:
@@ -86,20 +92,30 @@ class Crud:
 
     @classmethod
     def sort_within(cls, start_date, end_date):
+        query = None
 
-        query = (
-            Vehicle.select().where(
-                (Vehicle.expiry_date >= start_date) & (Vehicle.expiry_date <= end_date)
-            ).order_by(
-                Vehicle.expiry_date
-            )
-        ).tuples()
+        if not end_date:
+            query = (
+                Vehicle.select().where(
+                    (Vehicle.expiry_date >= start_date)
+                ).order_by(
+                    Vehicle.expiry_date
+                )
+            ).tuples()
+        else:
+            query = (
+                Vehicle.select().where(
+                    (Vehicle.expiry_date >= start_date) & (Vehicle.expiry_date <= end_date)
+                ).order_by(
+                    Vehicle.expiry_date
+                )
+            ).tuples()
 
         return list(query)
 
 
     @classmethod
-    def update_checks(cls, data: Vehicle):
+    def update_checks(cls, data: dict):
         if not data:
             return None
 
@@ -120,9 +136,14 @@ class Crud:
         if not vehicle_id:
             return None
 
-        del_entry = Vehicle.delete().where(Vehicle.vehicle_id == vehicle_id).execute()
+        Vehicle.delete().where(Vehicle.vehicle_id == vehicle_id).execute()
         return f"Vehicle with id {vehicle_id} deleted successfully."
 
-db.connect()
-c = Crud
-print(c.sort_all())
+
+# db.connect()
+# if len(db.get_tables()) == 0:
+#     db.create_tables([Vehicle])
+#     print("tables created")
+#
+# c = Crud
+# print(c.sort_all())
