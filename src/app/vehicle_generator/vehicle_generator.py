@@ -37,8 +37,8 @@ class VehicleGenerator:
         prefix: str = PrefixGetter.get_cars_plate_prefix()
         exception = "SKY"
 
-        if prefix == exception: #TODO find solution for this edge case
-            pass
+        while prefix == exception:
+            prefix = PrefixGetter.get_cars_plate_prefix()
 
         gen_nums, cs_nums = VehicleGenerator.gen_numbers()
 

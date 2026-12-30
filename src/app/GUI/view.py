@@ -10,7 +10,7 @@ from app.controller import (add_new, update_checks, delete_item, show_within, so
 import ctypes
 from pathlib import Path
 
-BASE_PATH = Path(__file__).resolve().parents[2]
+BASE_PATH = Path(__file__).resolve().parents[3]
 # print(BASE_PATH)
 buttons_dir = BASE_PATH / "assets" / "buttons"
 

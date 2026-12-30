@@ -4,7 +4,7 @@ import datetime as dt
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-db_path = BASE_DIR / "app" / "store" / "roadtax_date.db"
+db_path = BASE_DIR / "app" / "store" / "roadtax.db"
 
 db = SqliteDatabase(str(db_path))
 
