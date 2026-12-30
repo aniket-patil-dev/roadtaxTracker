@@ -1,5 +1,5 @@
 import unittest
-from app.vehicle_generator.vehicle_generator import VehicleGenerator
+from app import VehicleGenerator
 
 
 class TestVehicleNumber(unittest.TestCase):
