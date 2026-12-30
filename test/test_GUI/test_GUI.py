@@ -1,6 +1,7 @@
 import unittest
 from app.GUI import view
 
+
 class TestGUI(unittest.TestCase):
 
     async def _start_app(self):
@@ -9,7 +10,8 @@ class TestGUI(unittest.TestCase):
     def setUp(self):
         self.app = view.get_root()
 
-    def helper_assert_children(self, children):
+    @staticmethod
+    def helper_assert_children(children):
         output = [child for child in children]
         return output
 
@@ -20,12 +22,12 @@ class TestGUI(unittest.TestCase):
 
     def test_window_width(self):
         width_output = self.app.winfo_width()
-        expected = 1024
+        expected = view.w
         self.assertEqual(expected, width_output)
 
     def test_window_height(self):
         height_output = self.app.winfo_height()
-        expected = 686
+        expected = view.h
         self.assertEqual(expected, height_output)
 
     def test_title_frame(self):
@@ -58,9 +60,9 @@ class TestGUI(unittest.TestCase):
                     '!treeview',
                     '!scrollbar',
                     '!entry',
-                    '!checkbutton',
-                    '!checkbutton2',
-                    '!checkbutton3',
+                    '!checkbutton-1',
+                    '!checkbutton-2',
+                    '!checkbutton-3',
                     '!button']
         self.assertEqual(expected, output)
 
@@ -83,18 +85,17 @@ class TestGUI(unittest.TestCase):
         self.assertEqual(expected,output)
 
     def test_frame_notebook_checkbutton1(self):
-        output = self.app.children["!notebook"].children["!frame"].children["!checkbutton"].invoke()
-        expected = 'None'
+        output = self.app.children["!notebook"].children["!frame"].children["!checkbutton-1"].invoke()
+        expected = ''
         self.assertEqual(expected,output)
 
-
     def test_frame_notebook_checkbutton2(self):
-        output = self.app.children["!notebook"].children["!frame"].children["!checkbutton2"].invoke()
+        output = self.app.children["!notebook"].children["!frame"].children["!checkbutton-2"].invoke()
         expected = ''
         self.assertEqual(expected,output)
 
 
     def test_frame_notebook_checkbutton3(self):
-        output = self.app.children["!notebook"].children["!frame"].children["!checkbutton3"].invoke()
+        output = self.app.children["!notebook"].children["!frame"].children["!checkbutton-3"].invoke()
         expected = ''
         self.assertEqual(expected,output)

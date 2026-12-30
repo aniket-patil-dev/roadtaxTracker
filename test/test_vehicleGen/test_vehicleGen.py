@@ -4,13 +4,10 @@ from app.vehicle_generator.vehicle_generator import VehicleGenerator
 
 class TestVehicleNumber(unittest.TestCase):
     #Test vehicle Number generation
-    #
-    # def setUp(self) -> None:
-    #     db.connect()
 
     def test_gen_numbers(self):
-        gen_nums, csnums = VehicleGenerator.gen_numbers()
-        self.assertEqual(8,len(gen_nums)+len(csnums))
+        gen_nums, cs_nums = VehicleGenerator.gen_numbers()
+        self.assertEqual(8,len(gen_nums)+len(cs_nums))
 
     def test_goods_plate(self):
         self.assertEqual(VehicleGenerator.goods_plate()[0], "G")

@@ -8,6 +8,13 @@ from app.GUI.view_autocomplete import Combobox_Autocomplete
 from app.GUI.view_multi_listbox import Multicolumn_Listbox
 from app.controller import (add_new, update_checks, delete_item, show_within, sort_show_vehicle)
 import ctypes
+from pathlib import Path
+
+BASE_PATH = Path(__file__).resolve().parents[2]
+# print(BASE_PATH)
+buttons_dir = BASE_PATH / "assets" / "buttons"
+
+# print(delete_img)
 
 bg_colour = Colors.get_background_color()
 btn_colour = Colors.get_button_color()
@@ -76,8 +83,7 @@ title = tk.Label(titleframe, font=("Courier", 28),
 
 label = tk.Label(body_frame, text="day(s)", bg=bg_colour)
 
-column_header = ["Vehicle Number", "Expiry Date",
-                 "Informed", "Inspected", "Renewed"]
+column_header = ["Vehicle Number", "Expiry Date", "Informed", "Inspected", "Renewed"]
 
 mc = Multicolumn_Listbox(body_frame,
                          column_header,
@@ -118,6 +124,8 @@ def callback():
     update database with boolean values.
     currently partially managed by model.py
     """
+    update = None
+
     try:
         updated_vehicle = []
         for val in mc.selected_rows:
@@ -176,7 +184,7 @@ delete_button = tk.Button(editframe,
                        background=btn_colour,
                        disabledforeground="DeepSkyBlue4", borderwidth=0, highlightbackground=bg_alt)
 # make sure to add "/" not "\"
-delete_img = tk.PhotoImage(file="../../assets/buttons/button_delete.gif")
+delete_img = tk.PhotoImage(file=str(buttons_dir / "button_delete.gif"))
 delete_button.config(image=delete_img)
 
 
@@ -193,14 +201,14 @@ add_button = tk.Button(editframe,
                     text="Add / Edit",
                     background=btn_colour,
                     disabledforeground="DeepSkyBlue4", borderwidth=0, highlightbackground=bg_alt)
-add_img = tk.PhotoImage(file="../../assets/buttons/button_add-edit.gif")
+add_img = tk.PhotoImage(file=str(buttons_dir / "button_add-edit.gif"))
 add_button.config(image=add_img)
 
 update = tk.Button(body_frame,
                    text="Update!",
                    background=btn_colour,
                    command=callback, disabledforeground="DeepSkyBlue4", borderwidth=0, highlightbackground=bg_colour)
-update_img = tk.PhotoImage(file="../../assets/buttons/button_update.gif")
+update_img = tk.PhotoImage(file=str(buttons_dir / "button_update.gif"))
 update.config(image=update_img)
 
 
@@ -232,7 +240,7 @@ w = root.winfo_reqwidth()  # height for the Tk root
 ws = root.winfo_screenwidth()  # width of the screen
 hs = root.winfo_screenheight()  # height of the screen
 
-print(w, h, ws, hs)
+# print(w, h, ws, hs)
 
 # calculate x and y coordinates for the Tk root window
 x = (ws/2) - (w/2)
