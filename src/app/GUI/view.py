@@ -44,13 +44,13 @@ def on_select(data):
     global new_vehicle_license
     global new_vehicle_expiry
     new_vehicle_expiry.delete(0, tk.END)
-    new_vehicle_expiry.insert(tk.END, data[1])
-    new_vehicle_license.set_value(data[0])
-    vehicle = data[0]
-    expiry = data[1]
-    informed.set(data[2])
-    inspected.set(data[3])
-    renewed.set(data[4])
+    new_vehicle_expiry.insert(tk.END, data[2])
+    new_vehicle_license.set_value(data[1])
+    vehicle = data[1]
+    expiry = data[2]
+    informed.set(data[3])
+    inspected.set(data[4])
+    renewed.set(data[5])
 
     return vehicle, informed, inspected, renewed
 
@@ -83,7 +83,7 @@ title = tk.Label(titleframe, font=("Courier", 28),
 
 label = tk.Label(body_frame, text="day(s)", bg=bg_colour)
 
-column_header = ["Vehicle Number", "Expiry Date", "Informed", "Inspected", "Renewed"]
+column_header = ["Vehicle ID", "Vehicle Number", "Expiry Date", "Informed", "Inspected", "Renewed"]
 
 mc = Multicolumn_Listbox(body_frame,
                          column_header,
@@ -154,10 +154,8 @@ def refresh(event):
 
 add_vehlabel = tk.Label(editframe, text='Vehicle'+'\n' + 'number', bg=bg_colour)
 sorted_list = list(sort_show_vehicle())
-new_vehicle_license = Combobox_Autocomplete(
-    editframe, list_of_items=sorted_list)
-add_explabel = tk.Label(editframe, text='Expiry Date' +
-                     '\n'+'(dd/mm/yyyy)', bg=bg_colour)
+new_vehicle_license = Combobox_Autocomplete(editframe, list_of_items=sorted_list)
+add_explabel = tk.Label(editframe, text='Expiry Date' + '\n'+'(dd/mm/yyyy)', bg=bg_colour)
 new_vehicle_expiry = tk.Entry(editframe)
 
 
