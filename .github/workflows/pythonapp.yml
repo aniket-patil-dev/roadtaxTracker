@@ -37,6 +37,11 @@ jobs:
       - name: Generate Database and CSV
         run: uv run src/app/vehicle_generator/vehicle_generator.py
 
-      - name: Run tests
+      - name: Run tests (Linux)
+        if: runner.os == 'Linux'
         run: xvfb-run -a uv run python -m unittest discover
+
+      - name: Run tests (Windows)
+        if: runner.os == 'Windows'
+        run: uv run python -m unittest discover
 
