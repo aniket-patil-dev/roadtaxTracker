@@ -10,7 +10,7 @@ If you want to add your contributions create a pull request.
 Please provide a clear title for your Pull request. If you are new to open source and want to contribute, follow the steps below to submit a pull request.
 
 1. Fork this repo by clicking on the fork button on the top of this page and copy the repository link.
-2.Clone the forked repository to your machine by going to your git bash and typing the command;
+2. Clone the forked repository to your machine by going to your git bash and typing the command;
 	git clone "url of the forked repository"
 3. Create a branch, before doing this ensure you are in the directory of the of the repository you just copied. If you are not in the directory simply change directory by doing;
 	cd roadtaxTracker
