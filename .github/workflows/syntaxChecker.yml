@@ -1,4 +1,4 @@
-name: Pyflakes Syntax Checker
+name: Ruff Syntax and format Checker
 
 on: [push]
 
