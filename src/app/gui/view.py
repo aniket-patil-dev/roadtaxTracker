@@ -280,5 +280,4 @@ def run():
     debug_root.mainloop()
 
 # if __name__=="__main__":
-#    debug_root = get_root()
-#    root.mainloop()
+#     run()
