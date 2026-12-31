@@ -1,13 +1,12 @@
-#!/usr/bin/env python3
-from tkinter import Frame, Toplevel, Tk, Label, Scrollbar
-from tkinter.constants import (ACTIVE, BOTH, CENTER, DISABLED, LEFT, NORMAL, RIGHT, TOP, W)
+from tkinter import Frame
+from tkinter.constants import CENTER, W
 from tkinter.font import Font, nametofont
 from tkinter.ttk import Style, Treeview
 
 basestring = str
 
 
-class Row(object):
+class Row:
     def __init__(self, table, index):
         self._multicolumn_listbox = table
         self._index = index
@@ -34,7 +33,7 @@ class Row(object):
         return self._multicolumn_listbox.number_of_columns
 
 
-class Column(object):
+class Column:
     def __init__(self, table, index):
         self._multicolumn_listbox = table
         self._index = index
@@ -58,7 +57,7 @@ class Column(object):
 class Multicolumn_Listbox(Frame):
     _style_index = 0
 
-    class List_Of_Rows(object):
+    class List_Of_Rows:
         def __init__(self, multicolumn_listbox):
             self._multicolumn_listbox = multicolumn_listbox
 
@@ -98,7 +97,7 @@ class Multicolumn_Listbox(Frame):
         def __len__(self):
             return self._multicolumn_listbox.number_of_rows
 
-    class List_Of_Columns(object):
+    class List_Of_Columns:
         def __init__(self, multicolumn_listbox):
             self._multicolumn_listbox = multicolumn_listbox
 
@@ -149,7 +148,7 @@ class Multicolumn_Listbox(Frame):
         s = Style()
 
         if style is None:
-            style_name = "Multicolumn_Listbox%s.Treeview" % self._style_index
+            style_name = f"Multicolumn_Listbox{self._style_index}.Treeview"
             self._style_index += 1
         else:
             style_name = style
@@ -238,7 +237,7 @@ class Multicolumn_Listbox(Frame):
             self._command = command
             self.interior.bind("<<TreeviewSelect>>", self._on_select)
 
-        for i in range(0, self._number_of_columns):
+        for i in range(self._number_of_columns):
 
             if sort:
                 self.interior.heading(
@@ -279,7 +278,7 @@ class Multicolumn_Listbox(Frame):
         try:
             item_id = self.interior.get_children()[index]
         except IndexError:
-            raise ValueError("Row index out of range: %d" % index)
+            raise ValueError(f"Row index out of range: {index}")
 
         return self.item_id_to_row_data(item_id)
 
@@ -287,13 +286,13 @@ class Multicolumn_Listbox(Frame):
         try:
             item_id = self.interior.get_children()[index]
         except IndexError:
-            raise ValueError("Row index out of range: %d" % index)
+            raise ValueError(f"Row index out of range: {index}")
 
         if len(data) == len(self._columns):
             self.interior.item(item_id, values=data)
         else:
             raise ValueError(
-                "The multicolumn listbox has only %d columns" % self._number_of_columns)
+                f"The multicolumn listbox has only {self._number_of_columns} columns")
 
     def delete_row(self, index):
         list_of_items = self.interior.get_children()
@@ -301,7 +300,7 @@ class Multicolumn_Listbox(Frame):
         try:
             item_id = list_of_items[index]
         except IndexError:
-            raise ValueError("Row index out of range: %d" % index)
+            raise ValueError(f"Row index out of range: {index}")
 
         self.interior.delete(item_id)
         self._number_of_rows -= 1
@@ -389,7 +388,7 @@ class Multicolumn_Listbox(Frame):
         try:
             item_id = list_of_items[index]
         except IndexError:
-            raise ValueError("Row index out of range: %d" % index)
+            raise ValueError(f"Row index out of range: {index}")
 
         self.interior.selection_toggle(item_id)
 
@@ -399,7 +398,7 @@ class Multicolumn_Listbox(Frame):
         try:
             item_id = list_of_items[index]
         except IndexError:
-            raise ValueError("Row index out of range: %d" % index)
+            raise ValueError(f"Row index out of range: {index}")
 
         self.interior.selection_add(item_id)
 
@@ -409,7 +408,7 @@ class Multicolumn_Listbox(Frame):
         try:
             item_id = list_of_items[index]
         except IndexError:
-            raise ValueError("Row index out of range: %d" % index)
+            raise ValueError(f"Row index out of range: {index}")
 
         self.interior.selection_remove(item_id)
 
@@ -478,7 +477,7 @@ class Multicolumn_Listbox(Frame):
         try:
             item = self.interior.get_children()[row]
         except IndexError:
-            raise ValueError("Row index out of range: %d" % row)
+            raise ValueError(f"Row index out of range: {row}")
 
         return self.interior.set(item, column)
 
@@ -497,14 +496,14 @@ class Multicolumn_Listbox(Frame):
             row, column = index
             return self.cell_data(row, column)
         else:
-            raise Exception("Row and column indices are required")
+            raise TypeError("Row and column indices are required")
 
     def __setitem__(self, index, value):
         if isinstance(index, tuple):
             row, column = index
             self.update_cell(row, column, value)
         else:
-            raise Exception("Row and column indices are required")
+            raise TypeError("Row and column indices are required")
 
     def bind(self, event, handler):
         self.interior.bind(event, handler)

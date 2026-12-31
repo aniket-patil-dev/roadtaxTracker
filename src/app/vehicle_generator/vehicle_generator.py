@@ -1,10 +1,11 @@
 import csv
-import datetime as dt
 import random
 import sys
-from typing import List, Callable, Tuple
-from uuid import uuid4
+from collections.abc import Callable
+from datetime import date, timedelta
 from pathlib import Path
+from uuid import uuid4
+
 from app.data_plates_generator.prefix_getter import PrefixGetter
 from app.models.model import Crud
 
@@ -14,9 +15,9 @@ CSV_PATH = BASE_PATH / "store" / "roadtax.csv"
 # TODO: Add functions to export generated data directly to database
 class VehicleGenerator:
     @staticmethod
-    def gen_numbers() -> Tuple[List[int],List[int]]:
-        gen_nums: List[int] = [random.randint(0, 9) for _ in range(4)]
-        cs_nums: List[int] = [num * (5 - index) for index, num in enumerate(gen_nums)]
+    def gen_numbers() -> tuple[list[int],list[int]]:
+        gen_nums: list[int] = [random.randint(0, 9) for _ in range(4)]
+        cs_nums: list[int] = [num * (5 - index) for index, num in enumerate(gen_nums)]
 
         return gen_nums, cs_nums
 
@@ -113,26 +114,20 @@ class VehicleGenerator:
 
     @staticmethod
     def generate_expiry_date():
-        # Generate random date ranging between today and next year today.'
-
-        random_days = random.randrange(0, 365)
-        random_date = dt.timedelta(days=random_days)
-
-        return dt.datetime.today().date() + random_date
-
+        return date.today() + timedelta(days=random.randrange(365))
 
     @staticmethod
-    def final_plate_generator(number, typeof=None) -> List[str]:
+    def final_plate_generator(number, typeof=None) -> list[str]:
         # function responsible for generating a numberplate
         # param 1: number -> amount of plates to be generated
         # param 2: optional -> takes car or goods as input to generate corresponding type of plate
         # else autopicks
 
         generate_type = None
-        cars: List[str] = []
+        cars: list[str] = []
 
         if not typeof:
-            plate_generators: List[Callable] = [VehicleGenerator.car_plate, VehicleGenerator.goods_plate]
+            plate_generators: list[Callable] = [VehicleGenerator.car_plate, VehicleGenerator.goods_plate]
             random_int: int = random.randint(0, len(plate_generators) - 1)
             generate_type = plate_generators[random_int]
 

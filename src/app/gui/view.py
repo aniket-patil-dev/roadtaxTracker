@@ -1,15 +1,19 @@
-#!/usr/bin/env python3
-import tkinter as tk
-from tkinter import ttk
-from tkinter import messagebox
+import ctypes
 import platform
+import tkinter as tk
+from pathlib import Path
+from tkinter import messagebox, ttk
+
+from app.controller import (
+    add_new,
+    delete_item,
+    show_within,
+    sort_show_vehicle,
+    update_checks,
+)
 from app.gui.colors import Colors
 from app.gui.view_autocomplete import Combobox_Autocomplete
 from app.gui.view_multi_listbox import Multicolumn_Listbox
-from app.controller import (add_new, update_checks, delete_item, sort_all, show_within, sort_show_vehicle)
-import ctypes
-from pathlib import Path
-
 from app.models.model import Vehicle
 
 BASE_PATH = Path(__file__).resolve().parents[3]
@@ -43,8 +47,6 @@ def on_select(data):
     # to implement multiple selection
     global vehicle
     global expiry
-    global new_vehicle_license
-    global new_vehicle_expiry
     new_vehicle_expiry.delete(0, tk.END)
     new_vehicle_expiry.insert(tk.END, data[2])
     new_vehicle_license.set_value(data[1])
@@ -141,7 +143,6 @@ def callback():
         messagebox.showerror(
             "Invalid input", "The value you entered in incorrect. It must be a number")
         update.config(state=tk.NORMAL)
-        pass
 
 
 def refresh(event):
@@ -204,18 +205,6 @@ def quit_edit():
 
 
 def refresh_table():
-    new_data = sort_all()
-    # tree = ttk.Treeview(root, columns=column_header)
-    # tree.heading("Vehicle ID", text="Vehicle ID")
-    # tree.heading("Vehicle Number", text="Vehicle Number")
-    # tree.heading("Expiry Date", text="Expiry Date")
-    # tree.heading("Informed", text="Informed")
-    # tree.heading("Inspected", text="Inspected")
-    # tree.heading("Renewed", text="Renewed")
-    # tree.pack()
-
-
-    # mc.table_data(new_data)
     mc.table_data = show_within(entry.get(), "")
 
 add_button = tk.Button(edit_frame,
@@ -265,12 +254,12 @@ hs = root.winfo_screenheight()  # height of the screen
 # print(w, h, ws, hs)
 
 # calculate x and y coordinates for the Tk root window
-x = (ws/2) - (w/2)
-y = (hs/2) - (h/2)
+x = (ws//2) - (w//2)
+y = (hs//2) - (h//2)
 
 # set the dimensions of the screen
 # and where it is placed
-root.geometry('%dx%d+%d+%d' % (w, h, x, y))
+root.geometry(f"{w}x{h}+{x}+{y}")
 
 def get_root():
     return root

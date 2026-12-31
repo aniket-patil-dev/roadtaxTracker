@@ -1,8 +1,13 @@
-import datetime
-from datetime import timedelta, datetime
-from peewee import Model, SqliteDatabase, CharField, DateField, BooleanField, IntegrityError
 import datetime as dt
 from pathlib import Path
+
+from peewee import (
+    BooleanField,
+    CharField,
+    DateField,
+    Model,
+    SqliteDatabase,
+)
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 db_path = BASE_DIR / "app" / "store" / "roadtax.db"
@@ -131,7 +136,7 @@ class Crud:
             query = (
                 Vehicle
                 .select()
-                .where((Vehicle.expiry_date >= start_date))
+                .where(Vehicle.expiry_date >= start_date)
                 .order_by(Vehicle.expiry_date)
             ).tuples()
         else:

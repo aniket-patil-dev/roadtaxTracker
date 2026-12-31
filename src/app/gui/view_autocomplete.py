@@ -4,8 +4,9 @@
 # !pip install regex
 # To install the Regular Expressions Python Package to import it as re
 import re
-from tkinter import StringVar, Entry, Frame, Listbox, Scrollbar
-from tkinter.constants import END, SINGLE, N, S, E, W, VERTICAL, HORIZONTAL
+from tkinter import Entry, Frame, Listbox, Scrollbar, StringVar
+from tkinter.constants import END, HORIZONTAL, SINGLE, VERTICAL, E, N, S, W
+
 
 def autoscroll(s_bar, first, last):
     #Hide and show scrollbar as needed
@@ -17,7 +18,7 @@ def autoscroll(s_bar, first, last):
     s_bar.set(first, last)
 
 
-class Combobox_Autocomplete(Entry, object):
+class Combobox_Autocomplete(Entry):
     def __init__(self, master, list_of_items=None, autocomplete_function=None,
                  listbox_width=None, listbox_height=7, ignorecase_match=False,
                  startswith_match=True, vscrollbar=True, hscrollbar=True, **kwargs):
@@ -44,16 +45,10 @@ class Combobox_Autocomplete(Entry, object):
                 else:
                     if startswith_match:
                         def matches_function(escaped_entry_data, item):
-                            if re.match(escaped_entry_data, item, re.IGNORECASE):
-                                return True
-                            else:
-                                return False
+                            return bool(re.match(escaped_entry_data, item, re.IGNORECASE))
                     else:
                         def matches_function(escaped_entry_data, item):
-                            if re.search(escaped_entry_data, item, re.IGNORECASE):
-                                return True
-                            else:
-                                return False
+                            return bool(re.match(escaped_entry_data, item, re.IGNORECASE))
                     def autocomplete_function2(entry_data):
                         escaped_entry_data = re.escape(entry_data)
                         return [item for item in self.list_of_items if matches_function(escaped_entry_data, item)]
