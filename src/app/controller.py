@@ -2,8 +2,13 @@ from app.models.model import Crud
 
 c = Crud()
 
-def add_new(vehicle_id, vehicle_no, expiry):
-    add_item = c.create_vehicle(vehicle_id, vehicle_no, expiry)
+# def add_new(vehicle_id, vehicle_no, expiry):
+#     add_item = c.create_vehicle(vehicle_id, vehicle_no, expiry)
+#     return add_item
+
+
+def add_new(**kwargs):
+    add_item = c.create_vehicle(**kwargs)
     return add_item
 
 

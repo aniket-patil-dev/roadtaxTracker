@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 from tkinter import Frame, Toplevel, Tk, Label, Scrollbar
-from tkinter.constants import (ACTIVE, BOTH, CENTER, DISABLED, LEFT, NORMAL,
-                               RIGHT, TOP, W)
+from tkinter.constants import (ACTIVE, BOTH, CENTER, DISABLED, LEFT, NORMAL, RIGHT, TOP, W)
 from tkinter.font import Font, nametofont
 from tkinter.ttk import Style, Treeview
 
@@ -384,7 +383,7 @@ class Multicolumn_Listbox(Frame):
     def number_of_columns(self):
         return self._number_of_columns
 
-    def toogle_selection(self, index):
+    def toggle_selection(self, index):
         list_of_items = self.interior.get_children()
 
         try:

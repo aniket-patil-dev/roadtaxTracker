@@ -1,5 +1,5 @@
 import unittest
-from app.GUI import view
+from app.gui import view
 
 
 class TestGUI(unittest.TestCase):

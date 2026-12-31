@@ -7,14 +7,15 @@ import re
 from tkinter import StringVar, Entry, Frame, Listbox, Scrollbar
 from tkinter.constants import END, SINGLE, N, S, E, W, VERTICAL, HORIZONTAL
 
-def autoscroll(sbar, first, last):
+def autoscroll(s_bar, first, last):
     #Hide and show scrollbar as needed
     first, last = float(first), float(last)
     if first <= 0 and last >= 1:
-        sbar.grid_remove()
+        s_bar.grid_remove()
     else:
-        sbar.grid()
-    sbar.set(first, last)
+        s_bar.grid()
+    s_bar.set(first, last)
+
 
 class Combobox_Autocomplete(Entry, object):
     def __init__(self, master, list_of_items=None, autocomplete_function=None,
@@ -143,6 +144,7 @@ class Combobox_Autocomplete(Entry, object):
         self._listbox.configure(height=height)
         for item in values:
             self._listbox.insert(END, item)
+
     def post_listbox(self):
         if self._listbox is not None:
             return
@@ -152,18 +154,22 @@ class Combobox_Autocomplete(Entry, object):
         values = self.autocomplete_function(entry_data)
         if values:
             self._build_listbox(values)
+
     def unpost_listbox(self):
         if self._listbox is not None:
             self._listbox.master.destroy()
             self._listbox = None
+
     def get_value(self):
         return self._entry_var.get()
+
     def set_value(self, text, close_dialog=False):
         self._set_var(text)
         if close_dialog:
             self.unpost_listbox()
         self.icursor(END)
         self.xview_moveto(1.0)
+
     def _set_var(self, text):
         self._entry_var.trace_vdelete("w", self._trace_id)
         self._entry_var.set(text)

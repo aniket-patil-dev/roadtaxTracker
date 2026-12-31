@@ -4,7 +4,7 @@ from typing import Final
 CARS_PLATES_LETTERS: Final = {
     1:["S"],
     2:["F", "J", "K", "L"],
-    3:["A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M","N", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z",]
+    3:["A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M","N", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
 }
 
 GOODS_PLATES_LETTERS: Final = {

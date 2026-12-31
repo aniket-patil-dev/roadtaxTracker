@@ -4,9 +4,12 @@ import random
 import sys
 from typing import List, Callable, Tuple
 from uuid import uuid4
-
+from pathlib import Path
 from app.data_plates_generator.prefix_getter import PrefixGetter
 from app.models.model import Crud
+
+BASE_PATH = Path(__file__).resolve().parents[1]
+CSV_PATH = BASE_PATH / "store" / "roadtax.csv"
 
 # TODO: Add functions to export generated data directly to database
 class VehicleGenerator:
@@ -156,7 +159,7 @@ class VehicleGenerator:
             refer to generate(number, typeof = None) for more info
         """
 
-        with open('../store/roadtax.csv', 'w+', newline='') as f:
+        with open(str(CSV_PATH), 'w+', newline='') as f:
             fieldnames = ['VehicleID', 'CarPlate', 'ExpiryDate']
             writer = csv.DictWriter(f, fieldnames=fieldnames)
             items = VehicleGenerator.final_plate_generator(entries, typeof)

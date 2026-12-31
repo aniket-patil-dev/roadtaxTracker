@@ -1,4 +1,5 @@
-from datetime import timedelta
+import datetime
+from datetime import timedelta, datetime
 from peewee import Model, SqliteDatabase, CharField, DateField, BooleanField, IntegrityError
 import datetime as dt
 from pathlib import Path
@@ -50,13 +51,42 @@ def date_parse(date_input):
 
 
 class Crud:
-    db.connect()
+
+    def __init__(self):
+        db.connect()
+        self.update_row = None
+        self.parsed_date = None
+
+    # `@classmethod
+    # def create_vehicle(cls, vehicle_id, vehicle_no, expiry_date) -> str:
+    #     # creates a new vehicle entry in db when called.
+    #
+    #     db.create_tables([Vehicle], safe=True)
+    #     try:
+    #         parsed_date = expiry_date
+    #
+    #     except ValueError:
+    #         manual_date_input = input("Enter date manually: ")
+    #         parsed_date = date_parse(manual_date_input)
+    #
+    #     try:
+    #         Vehicle.create(
+    #             vehicle_id=vehicle_id,
+    #             vehicle_no=vehicle_no,
+    #             expiry_date=parsed_date
+    #         )
+    #         return "New record created"
+    #
+    #     except IntegrityError:
+    #         Vehicle.update(expiry_date=parsed_date).where(Vehicle.vehicle_id == vehicle_id).execute()
+    #         return "Attempting to make change to existing vehicle."`
 
     @classmethod
-    def create_vehicle(cls, vehicle_id, vehicle_no, expiry_date) -> str:
+    def create_vehicle(cls, vehicle_no, expiry_date, vehicle_id = None) -> Vehicle | str:
         # creates a new vehicle entry in db when called.
 
         db.create_tables([Vehicle], safe=True)
+
         try:
             parsed_date = expiry_date
 
@@ -64,17 +94,20 @@ class Crud:
             manual_date_input = input("Enter date manually: ")
             parsed_date = date_parse(manual_date_input)
 
-        try:
-            Vehicle.create(
+        if not vehicle_id:
+            # print("Attempting updating")
+            Vehicle.update(expiry_date=parsed_date).where(Vehicle.vehicle_no == vehicle_no).execute()
+            # print("Done Updating")
+            return "Attempting to make change to existing vehicle."
+        else:
+            # print("Attempting new vehicle creation")
+            new_record = Vehicle.create(
                 vehicle_id=vehicle_id,
                 vehicle_no=vehicle_no,
                 expiry_date=parsed_date
             )
-            return "New record created"
 
-        except IntegrityError:
-            Vehicle.update(expiry_date=parsed_date).where(Vehicle.vehicle_id == vehicle_id).execute()
-            return "Attempting to make change to existing vehicle."
+            return new_record
 
 
     @classmethod
@@ -96,11 +129,10 @@ class Crud:
 
         if not end_date:
             query = (
-                Vehicle.select().where(
-                    (Vehicle.expiry_date >= start_date)
-                ).order_by(
-                    Vehicle.expiry_date
-                )
+                Vehicle
+                .select()
+                .where((Vehicle.expiry_date >= start_date))
+                .order_by(Vehicle.expiry_date)
             ).tuples()
         else:
             query = (
@@ -114,22 +146,28 @@ class Crud:
         return list(query)
 
 
-    @classmethod
-    def update_checks(cls, data: dict):
-        if not data:
+    def update_checks(self, vehicle, expiry, inform=False, inspect=False, renew=False):
+        if vehicle is None:
             return None
 
-        Vehicle.update(
-            is_informed = data.is_informed,
-            is_inspected = data.is_inspected,
-            is_renewed = data.is_renewed,
-            expiry_date = data.expiry_date + timedelta(days=183)
-        ).where(Vehicle.vehicle_id == data.vehicle_id).execute()
+        try:
+            self.parsed_date = dt.datetime.strptime(expiry, '%d/%m/%Y')
 
-        if data.is_renewed and data.is_informed and data.is_inspected:
-            return f"{data.vehicle_no} renewed, expiry date updated to 6 months from now."
+        finally:
+            if self.parsed_date:
+                self.update_row = (Vehicle
+                    .update(is_informed=inform,
+                            is_inspected=inspect,
+                            is_renewed=renew,
+                            expiry_date=self.parsed_date + dt.timedelta(days=182.5))
+                            .where(Vehicle.vehicle_no == vehicle)
+                    .execute())
+        db.close()
 
-        return f"{data.vehicle_no} updated"
+        if inform and inspect and renew:
+            return f"{vehicle} renewed, expiry date updated to 6 months from now."
+
+        return f"{vehicle} updated"
 
     @classmethod
     def delete(cls, vehicle_id) -> str | None:

@@ -3,12 +3,14 @@ import tkinter as tk
 from tkinter import ttk
 from tkinter import messagebox
 import platform
-from app.GUI.Colors import Colors
-from app.GUI.view_autocomplete import Combobox_Autocomplete
-from app.GUI.view_multi_listbox import Multicolumn_Listbox
-from app.controller import (add_new, update_checks, delete_item, show_within, sort_show_vehicle)
+from app.gui.colors import Colors
+from app.gui.view_autocomplete import Combobox_Autocomplete
+from app.gui.view_multi_listbox import Multicolumn_Listbox
+from app.controller import (add_new, update_checks, delete_item, sort_all, show_within, sort_show_vehicle)
 import ctypes
 from pathlib import Path
+
+from app.models.model import Vehicle
 
 BASE_PATH = Path(__file__).resolve().parents[3]
 # print(BASE_PATH)
@@ -18,7 +20,7 @@ buttons_dir = BASE_PATH / "assets" / "buttons"
 
 bg_colour = Colors.get_background_color()
 btn_colour = Colors.get_button_color()
-bg_alt = Colors.get_alternative_backgroud_color()
+bg_alt = Colors.get_alternative_background_color()
 
 root = tk.Tk()
 root.title("RoadTax Renewal Tracker")
@@ -55,17 +57,16 @@ def on_select(data):
     return vehicle, informed, inspected, renewed
 
 
-titleframe = tk.Frame(root)
-titleframe.configure(background=bg_colour)
-titleframe.grid(row=0, column=0)
+title_frame = tk.Frame(root)
+title_frame.configure(background=bg_colour)
+title_frame.grid(row=0, column=0)
 
-editframeTitle = tk.Label(root, text="Manage Entries",
-                       background=bg_colour, pady=5)
+edit_frame_title = tk.Label(root, text="Manage Entries", background=bg_colour, pady=5)
 
-editframe = tk.LabelFrame(root, text="Manage Entries", borderwidth=1,
-                       labelanchor='n', labelwidget=editframeTitle, font=("Myriad Pro Bold", 10))
-editframe.configure(background=bg_colour)
-editframe.grid(row=2, column=0, padx=40,  pady=25)
+edit_frame = tk.LabelFrame(root, text="Manage Entries", borderwidth=1,
+                           labelanchor='n', labelwidget=edit_frame_title, font=("Myriad Pro Bold", 10))
+edit_frame.configure(background=bg_colour)
+edit_frame.grid(row=2, column=0, padx=40, pady=25)
 
 
 roadtax_tab = ttk.Notebook(root)
@@ -78,8 +79,8 @@ roadtax_tab.add(body_frame, text="Roadtax")
 roadtax_tab.enable_traversal()
 roadtax_tab.grid(row=1, column=0, sticky=tk.S)
 
-title = tk.Label(titleframe, font=("Courier", 28),
-              text="Road-Tax Renewal Tracker", bg=bg_colour)
+title = tk.Label(title_frame, font=("Courier", 28),
+                 text="Road-Tax Renewal Tracker", bg=bg_colour)
 
 label = tk.Label(body_frame, text="day(s)", bg=bg_colour)
 
@@ -152,11 +153,11 @@ def refresh(event):
     mc.table_data = show_within(entry.get())
 
 
-add_vehlabel = tk.Label(editframe, text='Vehicle'+'\n' + 'number', bg=bg_colour)
+add_veh_label = tk.Label(edit_frame, text='Vehicle' + '\n' + 'number', bg=bg_colour)
 sorted_list = list(sort_show_vehicle())
-new_vehicle_license = Combobox_Autocomplete(editframe, list_of_items=sorted_list)
-add_explabel = tk.Label(editframe, text='Expiry Date' + '\n'+'(dd/mm/yyyy)', bg=bg_colour)
-new_vehicle_expiry = tk.Entry(editframe)
+new_vehicle_license = Combobox_Autocomplete(edit_frame, list_of_items=sorted_list)
+add_exp_label = tk.Label(edit_frame, text='Expiry Date' + '\n' + '(dd/mm/yyyy)', bg=bg_colour)
+new_vehicle_expiry = tk.Entry(edit_frame)
 
 
 def delete_button_func():
@@ -172,33 +173,56 @@ def delete_button_func():
 
     if result is not None:
         tk.messagebox.showinfo(
-            "Deleted item", "An item has been successfully deleted : {}".format(delete_vehicle))
+            "Deleted item", f"An item has been successfully deleted : {delete_vehicle}")
         mc.table_data = show_within(entry.get())
 
 
-delete_button = tk.Button(editframe,
-                       command=delete_button_func,
-                       text="Delete",
-                       background=btn_colour,
-                       disabledforeground="DeepSkyBlue4", borderwidth=0, highlightbackground=bg_alt)
+
+delete_button = tk.Button(edit_frame,
+                          command=delete_button_func,
+                          text="Delete",
+                          background=btn_colour,
+                          disabledforeground="DeepSkyBlue4", borderwidth=0, highlightbackground=bg_alt)
 # make sure to add "/" not "\"
 delete_img = tk.PhotoImage(file=str(buttons_dir / "button_delete.gif"))
 delete_button.config(image=delete_img)
 
 
 def quit_edit():
+    '''
+    Used to add new vehicle or update an existing record
+    '''
     new_vehicle_license1 = add_new(
-        new_vehicle_license.get(), new_vehicle_expiry.get())
-    if new_vehicle_license1 is not None:
-        tk.messagebox.showinfo("Adding new vehicle", new_vehicle_license1)
+        vehicle_no = new_vehicle_license.get(), expiry_date = new_vehicle_expiry.get())
+    if type(new_vehicle_license1) == Vehicle:
+        tk.messagebox.showinfo("Adding new vehicle", new_vehicle_license1.vehicle_no)
         #mc.table_data = show_within(entry.get())
 
+    refresh_table()
 
-add_button = tk.Button(editframe,
-                    command=quit_edit,
-                    text="Add / Edit",
-                    background=btn_colour,
-                    disabledforeground="DeepSkyBlue4", borderwidth=0, highlightbackground=bg_alt)
+# column_header = ["Vehicle ID", "Vehicle Number", "Expiry Date", "Informed", "Inspected", "Renewed"]
+
+
+def refresh_table():
+    new_data = sort_all()
+    # tree = ttk.Treeview(root, columns=column_header)
+    # tree.heading("Vehicle ID", text="Vehicle ID")
+    # tree.heading("Vehicle Number", text="Vehicle Number")
+    # tree.heading("Expiry Date", text="Expiry Date")
+    # tree.heading("Informed", text="Informed")
+    # tree.heading("Inspected", text="Inspected")
+    # tree.heading("Renewed", text="Renewed")
+    # tree.pack()
+
+
+    # mc.table_data(new_data)
+    mc.table_data = show_within(entry.get(), "")
+
+add_button = tk.Button(edit_frame,
+                       command=quit_edit,
+                       text="Add / Edit",
+                       background=btn_colour,
+                       disabledforeground="DeepSkyBlue4", borderwidth=0, highlightbackground=bg_alt)
 add_img = tk.PhotoImage(file=str(buttons_dir / "button_add-edit.gif"))
 add_button.config(image=add_img)
 
@@ -222,9 +246,9 @@ chkbox3.grid(row=0, column=4, pady=10, padx=10, sticky=tk.W+tk.E)
 update.grid(row=0, column=5, pady=10, padx=10)
 
 
-add_vehlabel.grid(row=2, column=1, pady=5, padx=3)
+add_veh_label.grid(row=2, column=1, pady=5, padx=3)
 new_vehicle_license.grid(row=2, column=2, pady=5, padx=5)
-add_explabel.grid(row=2, column=3, pady=5, padx=3)
+add_exp_label.grid(row=2, column=3, pady=5, padx=3)
 new_vehicle_expiry.grid(row=2, column=4, pady=5, padx=5)
 delete_button.grid(row=3, column=5, pady=0, padx=5)
 add_button.grid(row=2, column=5, pady=0, padx=5, sticky=tk.E)
