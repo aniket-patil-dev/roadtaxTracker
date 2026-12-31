@@ -142,7 +142,7 @@ class Crud:
             return None
 
         try:
-            self.parsed_date = dt.datetime.strptime(expiry, "%d/%m/%Y")
+            self.parsed_date = dt.datetime.strptime(expiry, "%Y-%m-%d")
 
         finally:
             if self.parsed_date:
@@ -161,7 +161,8 @@ class Crud:
         if inform and inspect and renew:
             return f"{vehicle} renewed, expiry date updated to 6 months from now."
 
-        return f"{vehicle} updated"
+        # return f"{vehicle} updated"
+        return self.update_row
 
     @classmethod
     def delete(cls, vehicle_id) -> str | None:

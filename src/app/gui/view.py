@@ -140,7 +140,7 @@ def callback():
     try:
         updated_vehicle = []
         for val in mc.selected_rows:
-            update = update_checks(val[0], val[1], val[2], val[3], val[4])
+            update = update_checks(val[1], val[2], val[3], val[4], val[5])
             updated_vehicle.append(update)
 
         if update is not None:
@@ -152,7 +152,7 @@ def callback():
         messagebox.showerror(
             "Invalid input", "The value you entered in incorrect. It must be a number"
         )
-        update.config(state=tk.NORMAL)
+        # update.config(state=tk.NORMAL)
 
 
 def refresh(event):
