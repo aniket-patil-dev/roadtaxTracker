@@ -18,7 +18,7 @@ jobs:
       - name: Python Installation
         uses: actions/setup-python@v1
         with:
-          python-version: 3.12.3
+          python-version: 3.12.10
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v10.4.2
