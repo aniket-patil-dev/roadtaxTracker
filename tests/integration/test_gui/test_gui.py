@@ -4,7 +4,6 @@ from app.gui import view
 
 
 class TestGUI(unittest.TestCase):
-
     async def _start_app(self):
         self.app.run()
 
@@ -18,7 +17,7 @@ class TestGUI(unittest.TestCase):
 
     def test_window(self):
         title_output = self.app.winfo_toplevel().title()
-        expected = 'RoadTax Renewal Tracker'
+        expected = "RoadTax Renewal Tracker"
         self.assertEqual(expected, title_output)
 
     def test_window_width(self):
@@ -39,64 +38,94 @@ class TestGUI(unittest.TestCase):
     def test_children_of_root(self):
         children = self.app.children
         output = self.helper_assert_children(children)
-        expected = ['!frame', '!label', '!labelframe', '!notebook']
+        expected = ["!frame", "!label", "!labelframe", "!notebook"]
         self.assertEqual(expected, output)
 
     def test_children_of_frame(self):
         children = self.app.children["!frame"].children
         output = self.helper_assert_children(children)
-        expected = ['!label']
+        expected = ["!label"]
         self.assertEqual(expected, output)
 
     def test_children_of_notebook(self):
         children = self.app.children["!notebook"].children
         output = self.helper_assert_children(children)
-        expected = ['!frame']
+        expected = ["!frame"]
         self.assertEqual(expected, output)
 
     def test_children_of_frame_notebook(self):
         children = self.app.children["!notebook"].children["!frame"].children
         output = self.helper_assert_children(children)
-        expected = ['!label',
-                    '!treeview',
-                    '!scrollbar',
-                    '!entry',
-                    '!checkbutton-1',
-                    '!checkbutton-2',
-                    '!checkbutton-3',
-                    '!button']
+        expected = [
+            "!label",
+            "!treeview",
+            "!scrollbar",
+            "!entry",
+            "!checkbutton-1",
+            "!checkbutton-2",
+            "!checkbutton-3",
+            "!button",
+        ]
         self.assertEqual(expected, output)
 
-
     def test_children_of_scrollbar(self):
-        children = self.app.children["!notebook"].children["!frame"].children["!scrollbar"].children
+        children = (
+            self.app.children["!notebook"]
+            .children["!frame"]
+            .children["!scrollbar"]
+            .children
+        )
         output = self.helper_assert_children(children)
         expected = []
-        self.assertEqual(expected,output)
+        self.assertEqual(expected, output)
 
     def test_children_of_treeview(self):
-        children = self.app.children["!notebook"].children["!frame"].children["!treeview"].children
+        children = (
+            self.app.children["!notebook"]
+            .children["!frame"]
+            .children["!treeview"]
+            .children
+        )
         output = self.helper_assert_children(children)
         expected = []
-        self.assertEqual(expected,output)
+        self.assertEqual(expected, output)
 
     def test_frame_notebook_button(self):
-        output = self.app.children["!notebook"].children["!frame"].children["!button"].invoke()
-        expected = 'None'
-        self.assertEqual(expected,output)
+        output = (
+            self.app.children["!notebook"]
+            .children["!frame"]
+            .children["!button"]
+            .invoke()
+        )
+        expected = "None"
+        self.assertEqual(expected, output)
 
     def test_frame_notebook_checkbutton1(self):
-        output = self.app.children["!notebook"].children["!frame"].children["!checkbutton-1"].invoke()
-        expected = ''
-        self.assertEqual(expected,output)
+        output = (
+            self.app.children["!notebook"]
+            .children["!frame"]
+            .children["!checkbutton-1"]
+            .invoke()
+        )
+        expected = ""
+        self.assertEqual(expected, output)
 
     def test_frame_notebook_checkbutton2(self):
-        output = self.app.children["!notebook"].children["!frame"].children["!checkbutton-2"].invoke()
-        expected = ''
-        self.assertEqual(expected,output)
-
+        output = (
+            self.app.children["!notebook"]
+            .children["!frame"]
+            .children["!checkbutton-2"]
+            .invoke()
+        )
+        expected = ""
+        self.assertEqual(expected, output)
 
     def test_frame_notebook_checkbutton3(self):
-        output = self.app.children["!notebook"].children["!frame"].children["!checkbutton-3"].invoke()
-        expected = ''
-        self.assertEqual(expected,output)
+        output = (
+            self.app.children["!notebook"]
+            .children["!frame"]
+            .children["!checkbutton-3"]
+            .invoke()
+        )
+        expected = ""
+        self.assertEqual(expected, output)

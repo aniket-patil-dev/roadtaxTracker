@@ -65,8 +65,14 @@ title_frame.grid(row=0, column=0)
 
 edit_frame_title = tk.Label(root, text="Manage Entries", background=bg_colour, pady=5)
 
-edit_frame = tk.LabelFrame(root, text="Manage Entries", borderwidth=1,
-                           labelanchor='n', labelwidget=edit_frame_title, font=("Myriad Pro Bold", 10))
+edit_frame = tk.LabelFrame(
+    root,
+    text="Manage Entries",
+    borderwidth=1,
+    labelanchor="n",
+    labelwidget=edit_frame_title,
+    font=("Myriad Pro Bold", 10),
+)
 edit_frame.configure(background=bg_colour)
 edit_frame.grid(row=2, column=0, padx=40, pady=25)
 
@@ -81,26 +87,37 @@ roadtax_tab.add(body_frame, text="Roadtax")
 roadtax_tab.enable_traversal()
 roadtax_tab.grid(row=1, column=0, sticky=tk.S)
 
-title = tk.Label(title_frame, font=("Courier", 28),
-                 text="Road-Tax Renewal Tracker", bg=bg_colour)
+title = tk.Label(
+    title_frame, font=("Courier", 28), text="Road-Tax Renewal Tracker", bg=bg_colour
+)
 
 label = tk.Label(body_frame, text="day(s)", bg=bg_colour)
 
-column_header = ["Vehicle ID", "Vehicle Number", "Expiry Date", "Informed", "Inspected", "Renewed"]
+column_header = [
+    "Vehicle ID",
+    "Vehicle Number",
+    "Expiry Date",
+    "Informed",
+    "Inspected",
+    "Renewed",
+]
 
-mc = Multicolumn_Listbox(body_frame,
-                         column_header,
-                         command=on_select,
-                         stripped_rows=("white", bg_colour),
-                         select_mode="extended",  # browse
-                         cell_anchor="center", height=20)
+mc = Multicolumn_Listbox(
+    body_frame,
+    column_header,
+    command=on_select,
+    stripped_rows=("white", bg_colour),
+    select_mode="extended",  # browse
+    cell_anchor="center",
+    height=20,
+)
 
 scrollbar = tk.Scrollbar(body_frame)
 scrollbar.config(command=mc.interior.yview, activebackground=btn_colour)
-scrollbar.grid(row=1, column=7, sticky=tk.N+tk.S)
+scrollbar.grid(row=1, column=7, sticky=tk.N + tk.S)
 
 mc.interior.config(yscrollcommand=scrollbar.set)
-mc.interior.grid(row=1, column=0, columnspan=6, sticky=tk.N+tk.S+tk.E+tk.W)
+mc.interior.grid(row=1, column=0, columnspan=6, sticky=tk.N + tk.S + tk.E + tk.W)
 
 entry = tk.Entry(body_frame)
 entry.insert(0, "30")
@@ -108,18 +125,9 @@ entry.focus_set()
 
 mc.table_data = show_within(entry.get(), "")
 
-chkbox1 = tk.Checkbutton(body_frame,
-                         text="Informed",
-                         variable=informed,
-                         bg=bg_colour)
-chkbox2 = tk.Checkbutton(body_frame,
-                         text="Inspected",
-                         variable=inspected,
-                         bg=bg_colour)
-chkbox3 = tk.Checkbutton(body_frame,
-                         text="Renewed",
-                         variable=renewed,
-                         bg=bg_colour)
+chkbox1 = tk.Checkbutton(body_frame, text="Informed", variable=informed, bg=bg_colour)
+chkbox2 = tk.Checkbutton(body_frame, text="Inspected", variable=inspected, bg=bg_colour)
+chkbox3 = tk.Checkbutton(body_frame, text="Renewed", variable=renewed, bg=bg_colour)
 
 
 def callback():
@@ -137,11 +145,13 @@ def callback():
 
         if update is not None:
             messagebox.showinfo(
-                "Update", f"Some data has been updated : {updated_vehicle}")
+                "Update", f"Some data has been updated : {updated_vehicle}"
+            )
             mc.table_data = show_within(entry.get())
     except ValueError:
         messagebox.showerror(
-            "Invalid input", "The value you entered in incorrect. It must be a number")
+            "Invalid input", "The value you entered in incorrect. It must be a number"
+        )
         update.config(state=tk.NORMAL)
 
 
@@ -154,10 +164,12 @@ def refresh(event):
     mc.table_data = show_within(entry.get())
 
 
-add_veh_label = tk.Label(edit_frame, text='Vehicle' + '\n' + 'number', bg=bg_colour)
+add_veh_label = tk.Label(edit_frame, text="Vehicle" + "\n" + "number", bg=bg_colour)
 sorted_list = list(sort_show_vehicle())
 new_vehicle_license = Combobox_Autocomplete(edit_frame, list_of_items=sorted_list)
-add_exp_label = tk.Label(edit_frame, text='Expiry Date' + '\n' + '(dd/mm/yyyy)', bg=bg_colour)
+add_exp_label = tk.Label(
+    edit_frame, text="Expiry Date" + "\n" + "(dd/mm/yyyy)", bg=bg_colour
+)
 new_vehicle_expiry = tk.Entry(edit_frame)
 
 
@@ -174,32 +186,38 @@ def delete_button_func():
 
     if result is not None:
         tk.messagebox.showinfo(
-            "Deleted item", f"An item has been successfully deleted : {delete_vehicle}")
+            "Deleted item", f"An item has been successfully deleted : {delete_vehicle}"
+        )
         mc.table_data = show_within(entry.get())
 
 
-
-delete_button = tk.Button(edit_frame,
-                          command=delete_button_func,
-                          text="Delete",
-                          background=btn_colour,
-                          disabledforeground="DeepSkyBlue4", borderwidth=0, highlightbackground=bg_alt)
+delete_button = tk.Button(
+    edit_frame,
+    command=delete_button_func,
+    text="Delete",
+    background=btn_colour,
+    disabledforeground="DeepSkyBlue4",
+    borderwidth=0,
+    highlightbackground=bg_alt,
+)
 # make sure to add "/" not "\"
 delete_img = tk.PhotoImage(file=str(buttons_dir / "button_delete.gif"))
 delete_button.config(image=delete_img)
 
 
 def quit_edit():
-    '''
+    """
     Used to add new vehicle or update an existing record
-    '''
+    """
     new_vehicle_license1 = add_new(
-        vehicle_no = new_vehicle_license.get(), expiry_date = new_vehicle_expiry.get())
+        vehicle_no=new_vehicle_license.get(), expiry_date=new_vehicle_expiry.get()
+    )
     if type(new_vehicle_license1) == Vehicle:
         tk.messagebox.showinfo("Adding new vehicle", new_vehicle_license1.vehicle_no)
-        #mc.table_data = show_within(entry.get())
+        # mc.table_data = show_within(entry.get())
 
     refresh_table()
+
 
 # column_header = ["Vehicle ID", "Vehicle Number", "Expiry Date", "Informed", "Inspected", "Renewed"]
 
@@ -207,18 +225,28 @@ def quit_edit():
 def refresh_table():
     mc.table_data = show_within(entry.get(), "")
 
-add_button = tk.Button(edit_frame,
-                       command=quit_edit,
-                       text="Add / Edit",
-                       background=btn_colour,
-                       disabledforeground="DeepSkyBlue4", borderwidth=0, highlightbackground=bg_alt)
+
+add_button = tk.Button(
+    edit_frame,
+    command=quit_edit,
+    text="Add / Edit",
+    background=btn_colour,
+    disabledforeground="DeepSkyBlue4",
+    borderwidth=0,
+    highlightbackground=bg_alt,
+)
 add_img = tk.PhotoImage(file=str(buttons_dir / "button_add-edit.gif"))
 add_button.config(image=add_img)
 
-update = tk.Button(body_frame,
-                   text="Update!",
-                   background=btn_colour,
-                   command=callback, disabledforeground="DeepSkyBlue4", borderwidth=0, highlightbackground=bg_colour)
+update = tk.Button(
+    body_frame,
+    text="Update!",
+    background=btn_colour,
+    command=callback,
+    disabledforeground="DeepSkyBlue4",
+    borderwidth=0,
+    highlightbackground=bg_colour,
+)
 update_img = tk.PhotoImage(file=str(buttons_dir / "button_update.gif"))
 update.config(image=update_img)
 
@@ -229,9 +257,9 @@ title.grid(row=0, column=0, columnspan=6, padx=20, pady=20)
 
 entry.grid(row=0, column=0, pady=10, padx=10, sticky=tk.E)
 label.grid(row=0, column=1, pady=10, padx=10, sticky=tk.W)
-chkbox1.grid(row=0, column=2, pady=10, padx=10, sticky=tk.W+tk.E)
-chkbox2.grid(row=0, column=3, pady=10, padx=10, sticky=tk.W+tk.E)
-chkbox3.grid(row=0, column=4, pady=10, padx=10, sticky=tk.W+tk.E)
+chkbox1.grid(row=0, column=2, pady=10, padx=10, sticky=tk.W + tk.E)
+chkbox2.grid(row=0, column=3, pady=10, padx=10, sticky=tk.W + tk.E)
+chkbox3.grid(row=0, column=4, pady=10, padx=10, sticky=tk.W + tk.E)
 update.grid(row=0, column=5, pady=10, padx=10)
 
 
@@ -254,18 +282,21 @@ hs = root.winfo_screenheight()  # height of the screen
 # print(w, h, ws, hs)
 
 # calculate x and y coordinates for the Tk root window
-x = (ws//2) - (w//2)
-y = (hs//2) - (h//2)
+x = (ws // 2) - (w // 2)
+y = (hs // 2) - (h // 2)
 
 # set the dimensions of the screen
 # and where it is placed
 root.geometry(f"{w}x{h}+{x}+{y}")
 
+
 def get_root():
     return root
 
+
 def main():
     root.mainloop()
+
 
 # if __name__=="__main__":
 #     run()

@@ -1,4 +1,3 @@
-
 class Colors:
     @staticmethod
     def get_background_color():

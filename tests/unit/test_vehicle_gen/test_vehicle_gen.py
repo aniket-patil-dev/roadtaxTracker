@@ -4,11 +4,11 @@ from app.vehicle_generator.vehicle_generator import VehicleGenerator
 
 
 class TestVehicleNumber(unittest.TestCase):
-    #Test vehicle Number generation
+    # Test vehicle Number generation
 
     def test_gen_numbers(self):
         gen_nums, cs_nums = VehicleGenerator.gen_numbers()
-        self.assertEqual(8,len(gen_nums)+len(cs_nums))
+        self.assertEqual(8, len(gen_nums) + len(cs_nums))
 
     def test_goods_plate(self):
         self.assertEqual(VehicleGenerator.goods_plate()[0], "G")
@@ -36,26 +36,29 @@ class TestVehicleNumber(unittest.TestCase):
         for item in test1:
             if len(item) == 8:
                 compute = (
-                    ((ord(item[1].lower())-96) * 9) +
-                    ((ord(item[2].lower())-96) * 4) +
-                    (int(item[3]) * 5) +
-                    (int(item[4]) * 4) +
-                    (int(item[5]) * 3) +
-                    (int(item[6]) * 2))
+                    ((ord(item[1].lower()) - 96) * 9)
+                    + ((ord(item[2].lower()) - 96) * 4)
+                    + (int(item[3]) * 5)
+                    + (int(item[4]) * 4)
+                    + (int(item[5]) * 3)
+                    + (int(item[6]) * 2)
+                )
                 checksum = compute % 19
                 letters = "AZYXUTSRPMLKJHGEDCB"
                 self.assertEqual(item[7], letters[checksum])
             else:
                 compute = (
-                    ((ord(item[0].lower())-96) * 9) +
-                    ((ord(item[1].lower())-96) * 4) +
-                    (int(item[2]) * 5) +
-                    (int(item[3]) * 4) +
-                    (int(item[4]) * 3) +
-                    (int(item[5]) * 2))
+                    ((ord(item[0].lower()) - 96) * 9)
+                    + ((ord(item[1].lower()) - 96) * 4)
+                    + (int(item[2]) * 5)
+                    + (int(item[3]) * 4)
+                    + (int(item[4]) * 3)
+                    + (int(item[5]) * 2)
+                )
                 checksum = compute % 19
                 letters = "AZYXUTSRPMLKJHGEDCB"
                 self.assertEqual(item[6], letters[checksum])
 
-if __name__=='__main__':
+
+if __name__ == "__main__":
     unittest.main()

@@ -125,15 +125,33 @@ class Multicolumn_Listbox(Frame):
         def __len__(self):
             return self._multicolumn_listbox.number_of_columns
 
-    def __init__(self, master, columns, data=None, command=None, sort=True,
-                 select_mode=None, heading_anchor=CENTER, cell_anchor=W,
-                 style=None, height=None, padding=None,
-                 adjust_heading_to_content=False, stripped_rows=None,
-                 selection_background=None, selection_foreground=None,
-                 field_background=None, heading_font=None,
-                 heading_background=None, heading_foreground=None,
-                 cell_pady=2, cell_background=None, cell_foreground=None,
-                 cell_font=None, headers=True):
+    def __init__(
+        self,
+        master,
+        columns,
+        data=None,
+        command=None,
+        sort=True,
+        select_mode=None,
+        heading_anchor=CENTER,
+        cell_anchor=W,
+        style=None,
+        height=None,
+        padding=None,
+        adjust_heading_to_content=False,
+        stripped_rows=None,
+        selection_background=None,
+        selection_foreground=None,
+        field_background=None,
+        heading_font=None,
+        heading_background=None,
+        heading_foreground=None,
+        cell_pady=2,
+        cell_background=None,
+        cell_foreground=None,
+        cell_font=None,
+        headers=True,
+    ):
 
         self._stripped_rows = stripped_rows
 
@@ -155,10 +173,10 @@ class Multicolumn_Listbox(Frame):
 
         style_map = {}
         if selection_background is not None:
-            style_map["background"] = [('selected', selection_background)]
+            style_map["background"] = [("selected", selection_background)]
 
         if selection_foreground is not None:
-            style_map["foreground"] = [('selected', selection_foreground)]
+            style_map["foreground"] = [("selected", selection_foreground)]
 
         if style_map:
             s.map(style_name, **style_map)
@@ -181,16 +199,14 @@ class Multicolumn_Listbox(Frame):
                     if len(Font) == 1:
                         cell_font = Font(family=cell_font[0])
                     elif len(Font) == 2:
-                        cell_font = Font(
-                            family=cell_font[0], size=cell_font[1])
+                        cell_font = Font(family=cell_font[0], size=cell_font[1])
 
                     elif len(Font) == 3:
                         cell_font = Font(
-                            family=cell_font[0], size=cell_font[1],
-                            weight=cell_font[2])
+                            family=cell_font[0], size=cell_font[1], weight=cell_font[2]
+                        )
                     else:
-                        raise ValueError(
-                            "Not possible more than 3 values for font")
+                        raise ValueError("Not possible more than 3 values for font")
 
             style_config["font"] = cell_font
 
@@ -238,14 +254,15 @@ class Multicolumn_Listbox(Frame):
             self.interior.bind("<<TreeviewSelect>>", self._on_select)
 
         for i in range(self._number_of_columns):
-
             if sort:
                 self.interior.heading(
-                    i, text=columns[i], anchor=heading_anchor,
-                    command=lambda col=i: self.sort_by(col, descending=False))
+                    i,
+                    text=columns[i],
+                    anchor=heading_anchor,
+                    command=lambda col=i: self.sort_by(col, descending=False),
+                )
             else:
-                self.interior.heading(
-                    i, text=columns[i], anchor=heading_anchor)
+                self.interior.heading(i, text=columns[i], anchor=heading_anchor)
 
             if adjust_heading_to_content:
                 self.interior.column(i, width=Font().measure(columns[i]))
@@ -264,15 +281,16 @@ class Multicolumn_Listbox(Frame):
     def font(self):
         return self._cell_font
 
-    def configure_column(self, index, width=None, mid_width=None, anchor=None,
-                         stretch=None):
+    def configure_column(
+        self, index, width=None, mid_width=None, anchor=None, stretch=None
+    ):
         kwargs = {}
         for config_name in ("width", "anchor", "stretch", "mid_width"):
             config_value = locals()[config_name]
             if config_value is not None:
                 kwargs[config_name] = config_value
 
-        self.interior.column('#%s' % (index+1), **kwargs)
+        self.interior.column("#%s" % (index + 1), **kwargs)
 
     def row_data(self, index):
         try:
@@ -292,7 +310,8 @@ class Multicolumn_Listbox(Frame):
             self.interior.item(item_id, values=data)
         else:
             raise ValueError(
-                f"The multicolumn listbox has only {self._number_of_columns} columns")
+                f"The multicolumn listbox has only {self._number_of_columns} columns"
+            )
 
     def delete_row(self, index):
         list_of_items = self.interior.get_children()
@@ -308,7 +327,8 @@ class Multicolumn_Listbox(Frame):
         if self._stripped_rows:
             for i in range(index, self._number_of_rows):
                 self.interior.tag_configure(
-                    list_of_items[i+1], background=self._stripped_rows[i % 2])
+                    list_of_items[i + 1], background=self._stripped_rows[i % 2]
+                )
 
     def insert_row(self, data, index=None):
         # if len(data) != self._number_of_columns:
@@ -316,9 +336,9 @@ class Multicolumn_Listbox(Frame):
         #         f"The multicolumn listbox has only {self._number_of_columns} columns")
 
         if index is None:
-            index = self._number_of_rows-1
+            index = self._number_of_rows - 1
 
-        item_id = self.interior.insert('', index, values=data)
+        item_id = self.interior.insert("", index, values=data)
         self.interior.item(item_id, tags=item_id)
 
         self._number_of_rows += 1
@@ -327,15 +347,19 @@ class Multicolumn_Listbox(Frame):
             list_of_items = self.interior.get_children()
 
             self.interior.tag_configure(
-                item_id, background=self._stripped_rows[index % 2])
+                item_id, background=self._stripped_rows[index % 2]
+            )
 
-            for i in range(index+1, self._number_of_rows):
+            for i in range(index + 1, self._number_of_rows):
                 self.interior.tag_configure(
-                    list_of_items[i], background=self._stripped_rows[i % 2])
+                    list_of_items[i], background=self._stripped_rows[i % 2]
+                )
 
     def column_data(self, index):
-        return [self.interior.set(child_ID, index) for child_ID
-                in self.interior.get_children('')]
+        return [
+            self.interior.set(child_ID, index)
+            for child_ID in self.interior.get_children("")
+        ]
 
     def update_column(self, index, data):
         for i, item_id in enumerate(self.interior.get_children()):
@@ -419,7 +443,8 @@ class Multicolumn_Listbox(Frame):
         list_of_items = self.interior.get_children()
 
         self.interior.selection_set(
-            " ".join(list_of_items[row_index] for row_index in indices))
+            " ".join(list_of_items[row_index] for row_index in indices)
+        )
 
     @property
     def selected_rows(self):
@@ -513,8 +538,10 @@ class Multicolumn_Listbox(Frame):
         sort tree contents when a column header is clicked
         """
         # grab values to sort
-        data = [(self.interior.set(child_ID, col), child_ID)
-                for child_ID in self.interior.get_children('')]
+        data = [
+            (self.interior.set(child_ID, col), child_ID)
+            for child_ID in self.interior.get_children("")
+        ]
 
         # if the data to be sorted is numeric change to float
         try:
@@ -525,17 +552,19 @@ class Multicolumn_Listbox(Frame):
         # now sort the data in place
         data.sort(reverse=descending)
         for idx, item in enumerate(data):
-            self.interior.move(item[1], '', idx)
+            self.interior.move(item[1], "", idx)
 
         # switch the heading so that it will sort in the opposite direction
         self.interior.heading(
-            col, command=lambda col=col: self.sort_by(col, not descending))
+            col, command=lambda col=col: self.sort_by(col, not descending)
+        )
 
         if self._stripped_rows:
-            list_of_items = self.interior.get_children('')
+            list_of_items = self.interior.get_children("")
             for i in range(len(list_of_items)):
                 self.interior.tag_configure(
-                    list_of_items[i], background=self._stripped_rows[i % 2])
+                    list_of_items[i], background=self._stripped_rows[i % 2]
+                )
 
     def destroy(self):
         self.interior.destroy()
