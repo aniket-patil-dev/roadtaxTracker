@@ -34,6 +34,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y xvfb
 
+      - name: Generate Database and CSV
+        run: uv run src/app/vehicle_generator/vehicle_generator.py
+
       - name: Run tests
         run: xvfb-run -a uv run python -m unittest discover
 

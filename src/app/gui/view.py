@@ -275,9 +275,8 @@ root.geometry('%dx%d+%d+%d' % (w, h, x, y))
 def get_root():
     return root
 
-def run():
-    debug_root = get_root()
-    debug_root.mainloop()
+def main():
+    root.mainloop()
 
 # if __name__=="__main__":
 #     run()

@@ -183,7 +183,7 @@ class VehicleGenerator:
         items = VehicleGenerator.final_plate_generator(entries, typeof)
 
         for item in items:
-            c.create_vehicle(uuid4(), item, VehicleGenerator.generate_expiry_date())
+            c.create_vehicle(vehicle_id=uuid4(), vehicle_no=item, expiry_date=VehicleGenerator.generate_expiry_date())
 
     @staticmethod
     def main():
@@ -210,7 +210,7 @@ class VehicleGenerator:
             VehicleGenerator.csv_writer(100) # Create csv file while generating values
             # Create Entries in Database(road-tax_date) table('vehicle') With the help of model class
             VehicleGenerator.database_upload(100)
-            input(f"{100} random vehicle generated. Press any key to continue..")
+            print(f"{100} random vehicle generated.")
 
 
 if __name__ == '__main__':
