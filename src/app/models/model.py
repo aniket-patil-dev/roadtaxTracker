@@ -1,4 +1,5 @@
 import datetime as dt
+import uuid
 from pathlib import Path
 
 from peewee import (
@@ -90,15 +91,36 @@ class Crud:
             manual_date_input = input("Enter date manually: ")
             parsed_date = date_parse(manual_date_input)
 
+        # if not vehicle_id:
+        #     # print("Attempting updating")
+        #     Vehicle.update(expiry_date=parsed_date).where(
+        #         Vehicle.vehicle_no == vehicle_no
+        #     ).execute()
+        #     # print("Done Updating")
+        #     return "Attempting to make change to existing vehicle."
+        # else:
+        #     # print("Attempting new vehicle creation")
+        #     new_record = Vehicle.create(
+        #         vehicle_id=vehicle_id, vehicle_no=vehicle_no, expiry_date=parsed_date
+        #     )
+
+
         if not vehicle_id:
-            # print("Attempting updating")
-            Vehicle.update(expiry_date=parsed_date).where(
-                Vehicle.vehicle_no == vehicle_no
-            ).execute()
-            # print("Done Updating")
-            return "Attempting to make change to existing vehicle."
+            match_count = Vehicle.select().where(Vehicle.vehicle_no == vehicle_no).count()
+            if match_count != 0:
+                Vehicle.update(expiry_date=parsed_date).where(
+                    Vehicle.vehicle_no == vehicle_no
+                ).execute()
+                # print("Done Updating")
+                return "Attempting to make change to existing vehicle."
+
+            else:
+                new_record = Vehicle.create(
+                    vehicle_id=uuid.uuid4(), vehicle_no=vehicle_no, expiry_date=parsed_date
+                )
+
+                return new_record
         else:
-            # print("Attempting new vehicle creation")
             new_record = Vehicle.create(
                 vehicle_id=vehicle_id, vehicle_no=vehicle_no, expiry_date=parsed_date
             )

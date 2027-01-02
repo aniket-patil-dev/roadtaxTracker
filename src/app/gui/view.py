@@ -205,7 +205,7 @@ delete_img = tk.PhotoImage(file=str(buttons_dir / "button_delete.gif"))
 delete_button.config(image=delete_img)
 
 
-def quit_edit():
+def create_or_edit():
     """
     Used to add new vehicle or update an existing record
     """
@@ -228,7 +228,7 @@ def refresh_table():
 
 add_button = tk.Button(
     edit_frame,
-    command=quit_edit,
+    command=create_or_edit,
     text="Add / Edit",
     background=btn_colour,
     disabledforeground="DeepSkyBlue4",
