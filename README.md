@@ -1,50 +1,73 @@
-[![Build Status](https://img.shields.io/endpoint.svg?url=https%3A%2F%2Factions-badge.atrox.dev%2FStewart86%2FroadtaxTracker%2Fbadge%3Fref%3Dmaster&style=flat)](https://actions-badge.atrox.dev/Stewart86/roadtaxTracker/goto)
+# Singapore Road-Tax Tracker
 
-# roadtaxTracker
-CRUD operation for a fleet of vehicle in Singapore to ease roadtax renewal
+A desktop application for tracking Singapore vehicle road-tax expiry dates and renewal preparation. It stores records locally in SQLite and does not connect to LTA or any online service.
 
-A simple personal project to monitor a fleet of vehicles' road-tax related operations. Such as keeping track if driver of the vehicle is informed about the soon to be due road-tax, check if inspection is done and if the above were completed, to monitor if the individual road-tax is renewed with Land Transport Authority of Singapore.
+## Features
 
-## Setting up / Using instruction
-1. First you will need to upload the whole fleet of vehicles.
-2. When you open this App it will automatically generate any vehicles that will be due in 30 days or already expired as of the day you open this App.
-3. Day in advance can be changed via the input and click update to change.
-4. When you first batch upload your fleet, inform, inspect and renew will mark as false. So make sure your data is up-to-day before batch uploading it to the App.
-5. To change the status of the vehicle, select it and check the respective check boxes. Then click update.
-6. Once updated, vehicles expiry date will automatically updated to the next 6 months or (182.5 days).
-7. Add, remove or edit of vehicles can be done using the edit button.
-8. For changing of expiry date of a vehicle, or misclicking three checkboxes, keying in the existing vehicle number will update the record.
-9. Please note that all changes is saved via the update button. So please remember to click update to save any changes.
+- View vehicles and their expiry dates, ordered by expiry.
+- Track whether the driver has been informed, inspection is complete, and road tax has been renewed.
+- Update multiple selected vehicles in one operation.
+- Revise an existing vehicle's expiry date or delete selected records.
+- Generate sample Singapore-style car and goods-vehicle plate numbers for development.
 
-## Questions, issues, feature requests, and contributions
-If you encounter any issue with the App, or would like to report on a bug, please open an issue in this repository.
+When an update is saved, the selected vehicle's expiry date is advanced by 182.5 days (approximately six months).
 
-feel free to ask for feature requests or improvement to this App. Any contribution is welcomed!
+## Version 3 highlights
 
-## Development / installation
-```
->> pipenv install
->> pipenv shell
+- Reorganized the application into a `src/` package layout, separating the Tkinter UI, controller, SQLite/Peewee model, and vehicle-number generator.
+- Migrated dependency management from Pipenv to `uv`, with a locked dependency file and Python 3.12 configuration.
+- Fixed multi-row update handling and made UI, import, and file-path adjustments.
+- Added unit and GUI integration tests, GitHub Actions test workflows for Linux and Windows, and Ruff formatting checks.
 
-```
-To Genarate a list of 100 random vehicles use this. Or with arguement value will generate a list with that value.
-```
->> python vehicleGen.py
-```
-Adding a second arguement value to generate vehicle of one type ("cars", "goods")
+## Requirements
 
-Will generate 10 random vehicle numbers of only "car" type
-```
->> python vehicleGen.py 10 cars
+- Python 3.12 or newer
+- [`uv`](https://docs.astral.sh/uv/)
+- Tkinter (usually included with Python; some Linux distributions package it separately)
+
+## Setup and run
+
+From the repository root:
+
+```sh
+uv sync --locked
 ```
 
+For a fresh checkout, create a local demo database with 100 generated vehicle records:
 
-To run the app use this.
-```
->> python RoadTaxTracker.py
+```sh
+uv run --locked --project . --directory src python -m app.vehicle_generator.vehicle_generator
 ```
 
-For unit testing use this.
+Then start the desktop application:
+
+```sh
+uv run --locked --project . --directory src python -m app.gui.roadtax_tracker
 ```
->> python -m unittest test/*
+
+The database is stored at `src/app/store/roadtax.db`. The generator also writes `src/app/store/roadtax.csv`; running it again adds another 100 records to the database and replaces that CSV file. Keep a backup of your database before making changes to generated data.
+
+## Using the application
+
+- The main table lists vehicle ID, plate number, expiry date, and the informed, inspected, and renewed statuses. It is sorted by expiry date.
+- The **day(s)** field controls the expiry listing and defaults to `30`; changing the value refreshes the table.
+- Select one or more rows, set the status checkboxes, and click **Update** to save the selected records. Saving advances their expiry dates by about six months.
+- Use **Add / Edit** to change the expiry date for an existing plate, or **Delete** to remove selected records. The UI does not currently provide a CSV import or a manual flow for creating a new vehicle; generated records can be used to seed the local database.
+
+The generated plates and expiry dates are sample data only. Verify all vehicle and renewal information independently before relying on it.
+
+## Tests
+
+Run the test suite from the repository root. On Linux without a display, use Xvfb (as the GitHub Actions workflow does):
+
+```sh
+# Desktop session, or Windows
+uv run --locked --project . --directory src python -m unittest discover -s ../tests
+
+# Headless Linux
+xvfb-run -a uv run --locked --project . --directory src python -m unittest discover -s ../tests
 ```
+
+## Contributing
+
+Bug reports and feature requests are welcome. See [Contribution.md](Contribution.md) for the pull-request guidelines.
