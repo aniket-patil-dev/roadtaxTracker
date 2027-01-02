@@ -104,9 +104,10 @@ class Crud:
         #         vehicle_id=vehicle_id, vehicle_no=vehicle_no, expiry_date=parsed_date
         #     )
 
-
         if not vehicle_id:
-            match_count = Vehicle.select().where(Vehicle.vehicle_no == vehicle_no).count()
+            match_count = (
+                Vehicle.select().where(Vehicle.vehicle_no == vehicle_no).count()
+            )
             if match_count != 0:
                 Vehicle.update(expiry_date=parsed_date).where(
                     Vehicle.vehicle_no == vehicle_no
@@ -116,7 +117,9 @@ class Crud:
 
             else:
                 new_record = Vehicle.create(
-                    vehicle_id=uuid.uuid4(), vehicle_no=vehicle_no, expiry_date=parsed_date
+                    vehicle_id=uuid.uuid4(),
+                    vehicle_no=vehicle_no,
+                    expiry_date=parsed_date,
                 )
 
                 return new_record
